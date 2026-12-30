@@ -58,6 +58,8 @@ nav svg{display:none}
 #repisas button:hover img,#repisas button:focus-visible img{translate:0 -7px;scale:1.07}#repisas button:active img{scale:.96}
 @keyframes llegar{from{opacity:0;transform:translateY(26px) scale(.82)}}
 #repisas button:nth-child(n+10){display:none}
+/* Las fotos que suba el dueño no vienen recortadas: se muestran redondas, como en un plato. */
+#repisas img[src^=http],.platos img[src^=http],dialog img[src^=http]{aspect-ratio:1;object-fit:cover;border-radius:50%}
 .vidrio{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 16%,rgb(255 255 255/.26) 17% 25%,transparent 26% 30%,rgb(255 255 255/.18) 31% 34%,transparent 35%)}
 .zocalo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;color:#ffe3f1;font-weight:700;font-size:.98rem;text-align:center}
 .cortina{position:absolute;inset:-2px;z-index:3;display:grid;place-items:center;pointer-events:none;background:repeating-linear-gradient(#f79acd 0 15px,#d9639f 15px 17px,#ffb6dc 17px 19px);border-bottom:9px solid #7c1c4b;animation:subir 1.35s .25s cubic-bezier(.65,0,.25,1) both}

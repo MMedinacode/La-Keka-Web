@@ -4,9 +4,10 @@ const wa = t => 'https://wa.me/56965863907?text=' + encodeURIComponent(t);
 const seguro = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const precio = p => p ? pesos(p) : 'Consultar';
 for (const a of document.querySelectorAll('[data-wa]')) a.href = wa(a.dataset.wa);
+for (const e of document.querySelectorAll('[data-texto]')) e.textContent = window.DATOS?.textos?.[e.dataset.texto] ?? e.textContent;
 
 /* ---------- La carta: la del panel del local o, si no responde, la escrita en carta.js ---------- */
-const CARTA = window.DATOS?.menu ? Object.entries(window.DATOS.menu).map(([id, c]) => ({ id, t: c.label, nota: c.note, items: c.items.map(i => [i.n, i.p, i.d, i.img]) })) : CARTA_BASE;
+const CARTA = window.DATOS?.menu ? Object.entries(window.DATOS.menu).map(([id, c]) => ({ id, t: c.label, nota: c.note, items: c.items.map(i => [i.n, i.p, i.d, i.img && (/^https?:/.test(i.img) ? i.img : 'fotos/' + i.img)]) })) : CARTA_BASE;
 const conFoto = CARTA.flatMap(c => c.items.filter(i => i[3]));
 
 /* ---------- Vitrina: se tocan los productos y pasan al plato ---------- */
